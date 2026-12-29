@@ -4,6 +4,61 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>StoreBuilder — Open your own online store</title>
+<meta name="description" content="StoreBuilder is an online store builder: pick a theme, add products, take orders with cart and checkout. Plans from PKR 6,000 per month. Demo runs in your browser." />
+<link rel="canonical" href="./" />
+<meta name="theme-color" content="#141827" />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="StoreBuilder" />
+<meta property="og:title" content="StoreBuilder — Open your own online store" />
+<meta property="og:description" content="Theme, products, cart, checkout and orders — everything a small shop needs to start selling online. Plans from PKR 6,000/month." />
+<meta property="og:url" content="./" />
+<meta property="og:locale" content="en_PK" />
+<!-- Twitter card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="StoreBuilder — Open your own online store" />
+<meta name="twitter:description" content="Theme, products, cart, checkout and orders — plans from PKR 6,000/month." />
+<!-- Structured data: Organization + plan pricing + FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "StoreBuilder",
+      "description": "Online store builder for small businesses: themed storefront, products, cart, checkout and order management.",
+      "areaServed": "PK"
+    },
+    {
+      "@type": "Product",
+      "name": "StoreBuilder Basic plan",
+      "description": "1 store, 100 products, cash on delivery, email support.",
+      "brand": { "@type": "Brand", "name": "StoreBuilder" },
+      "offers": {
+        "@type": "Offer",
+        "price": "6000",
+        "priceCurrency": "PKR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does StoreBuilder cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The Basic plan costs PKR 6,000 per month and includes 1 store, 100 products, cash on delivery and email support. Pro and Enterprise plans add more stores, coupons, analytics and branches." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a live service?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This is a working demo: all data lives in your browser only, no real payments are processed and no real passwords or card details are collected. The upgrade path to a live Python + PostgreSQL server is explained on the DYNAMIC page." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />

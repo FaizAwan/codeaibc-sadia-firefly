@@ -61,7 +61,7 @@ const Pages = (() => {
     wrap('<div class="auth-wrap"><h1>Login</h1>' +
       '<p class="demo-note">Demo only: no real passwords are collected. Any password works.</p>' +
       '<form id="lg-form" class="card" novalidate>' +
-      '<div class="field"><label for="lg-role">Role</label><select id="lg-role" class="input"><option value="owner">Store owner</option><option value="staff">Staff</option><option value="super_admin">Super admin</option></select></div>' +
+      '<div class="field"><label for="lg-role">Role</label><select id="lg-role" class="input"><option value="owner">Store owner</option><option value="staff">Staff</option><option value="customer">Customer</option><option value="super_admin">Super admin</option></select></div>' +
       '<div class="field"><label for="lg-tenant">Store / tenant</label><select id="lg-tenant" class="input"></select></div>' +
       '<div class="field"><label for="lg-name">Your name</label><input id="lg-name" class="input" value="Demo User"/></div>' +
       '<div class="field"><label for="lg-pass">Password (anything)</label><input id="lg-pass" class="input" type="password"/></div>' +
@@ -70,8 +70,10 @@ const Pages = (() => {
     DB.list('tenants', 0).forEach(t => sel.add(new Option(t.name, t.id)));
     document.getElementById('lg-form').addEventListener('submit', e => {
       e.preventDefault();
-      Session.login({ role:document.getElementById('lg-role').value, tenantId:Number(sel.value), name:document.getElementById('lg-name').value.trim() || 'Demo User' });
-      location.hash = '#/app/dashboard';
+      const role = document.getElementById('lg-role').value;
+      Session.login({ role, tenantId:Number(sel.value), name:document.getElementById('lg-name').value.trim() || 'Demo User' });
+      /* Customers land straight in the shop; staff and owners in the admin. */
+      location.hash = role === 'customer' ? '#/storefront' : '#/app/dashboard';
     });
   }
 

@@ -1,4 +1,6 @@
 /* Router, session, sidebar and header state. */
+const ROLE_LABELS = { owner:'store owner', staff:'staff', customer:'customer', super_admin:'super admin' };
+
 const Session = (() => {
   const KEY = 'storebuilder_session';
   let current = null;
@@ -17,7 +19,7 @@ const Session = (() => {
     const sw = document.getElementById('tenant-switch');
     sw.hidden = !(on && current.role === 'super_admin');
     if (on){
-      document.getElementById('user-chip').textContent = current.name + ' · ' + current.role.replace('_',' ');
+      document.getElementById('user-chip').textContent = current.name + ' · ' + (ROLE_LABELS[current.role] || current.role);
       document.getElementById('tenant-chip').textContent = current.tenantName;
       if (current.role === 'super_admin'){
         sw.innerHTML = '';
@@ -33,10 +35,18 @@ const Session = (() => {
 function buildSidebar(){
   const nav = document.getElementById('sidebar');
   if (!Session.current){ nav.innerHTML = ''; return; }
+  const role = Session.current.role;
+
+  /* Customers only get the storefront — no admin screens. */
+  if (role === 'customer'){
+    nav.innerHTML = '<a href="#/storefront" data-r="storefront">View storefront</a>';
+    return;
+  }
+
   const groups = {};
   Object.keys(MODULES).forEach(k => {
     const m = MODULES[k];
-    if (m.superOnly && Session.current.role !== 'super_admin') return;
+    if (m.superOnly && role !== 'super_admin') return;
     (groups[m.group] = groups[m.group] || []).push(k);
   });
   let html = '<a href="#/app/dashboard" data-r="dashboard">Dashboard</a><a href="#/storefront" data-r="storefront">View storefront</a>';
@@ -45,7 +55,7 @@ function buildSidebar(){
     html += '<div class="group-head">' + g + '</div>' + groups[g].map(k =>
       '<a href="#/app/' + k + '" data-r="' + k + '">' + MODULES[k].title + '</a>').join('');
   });
-  if (Session.current.role === 'super_admin') html += '<div class="group-head">Platform</div><a href="#/super" data-r="super">Super admin panel</a>';
+  if (role === 'super_admin') html += '<div class="group-head">Platform</div><a href="#/super" data-r="super">Super admin panel</a>';
   nav.innerHTML = html;
   nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.r === (route() || [])[1]));
 }
@@ -58,10 +68,15 @@ function render(){
   document.querySelectorAll('.sidebar a').forEach(el => el.classList.toggle('active', el.getAttribute('href') === location.hash));
   if (['home','about','features','services','contact','pricing','login','signup'].includes(p)) return Pages[p]();
   if (p === 'dynamic') return Pages.dynamic();
-  if (p === 'super'){ if (!app) return (location.hash = '#/login'); return Pages.superAdmin(); }
+  if (p === 'super'){
+    if (!app) return (location.hash = '#/login');
+    if (app.role !== 'super_admin'){ UI.toast('Super admin only.', 'err'); return Dashboard.render(); }
+    return Pages.superAdmin();
+  }
   if (p === 'storefront'){ if (!app) return (location.hash = '#/login'); return Storefront.shop(); }
   if (p === 'app'){
     if (!app){ location.hash = '#/login'; return; }
+    if (app.role === 'customer'){ UI.toast('Customers use the storefront — no admin screens.', 'err'); return Storefront.shop(); }
     if (a === 'dashboard') return Dashboard.render();
     if (a && MODULES[a]){
       if (MODULES[a].superOnly && app.role !== 'super_admin'){ UI.toast('Super admin only.', 'err'); return Dashboard.render(); }
