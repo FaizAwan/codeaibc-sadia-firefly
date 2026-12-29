@@ -1,8 +1,9 @@
-/* Router, session, sidebar and header state. */
+/* Router, session, sidebar and header state. The storefront is PUBLIC:
+   guests can browse and buy; admin screens still require a login. */
 const ROLE_LABELS = { owner:'store owner', staff:'staff', customer:'customer', super_admin:'super admin' };
 
 const Session = (() => {
-  const KEY = 'storebuilder_session';
+  const KEY = 'firefly_session';
   let current = null;
   try { current = JSON.parse(sessionStorage.getItem(KEY)); } catch(e){ current = null; }
   function login(s){ current = s; current.tenantName = tenantName(s.tenantId); sessionStorage.setItem(KEY, JSON.stringify(s)); paint(); }
@@ -34,7 +35,19 @@ const Session = (() => {
 
 function buildSidebar(){
   const nav = document.getElementById('sidebar');
-  if (!Session.current){ nav.innerHTML = ''; return; }
+
+  /* Guests: public shop navigation. */
+  if (!Session.current){
+    nav.innerHTML =
+      '<a href="#/home">Home</a>' +
+      '<a href="#/storefront">Shop</a>' +
+      '<a href="#/about">Our story</a>' +
+      '<a href="#/pricing">Collections</a>' +
+      '<a href="#/contact">Contact</a>';
+    nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === location.hash));
+    return;
+  }
+
   const role = Session.current.role;
 
   /* Customers only get the storefront — no admin screens. */
@@ -73,7 +86,7 @@ function render(){
     if (app.role !== 'super_admin'){ UI.toast('Super admin only.', 'err'); return Dashboard.render(); }
     return Pages.superAdmin();
   }
-  if (p === 'storefront'){ if (!app) return (location.hash = '#/login'); return Storefront.shop(); }
+  if (p === 'storefront') return Storefront.shop(); /* public — no login needed */
   if (p === 'app'){
     if (!app){ location.hash = '#/login'; return; }
     if (app.role === 'customer'){ UI.toast('Customers use the storefront — no admin screens.', 'err'); return Storefront.shop(); }

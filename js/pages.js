@@ -1,31 +1,39 @@
-/* Marketing site, pricing, auth (demo), dynamic-upgrade page, super admin panel. */
+/* Public pages for Firefly Handicrafts, pricing, auth (demo), dynamic-upgrade page, super admin panel. */
 const Pages = (() => {
   const wrap = html => { document.getElementById('view').innerHTML = html; window.scrollTo(0,0); };
-
-  function home(){ wrap(
-    '<div class="hero"><div><h1>Open your own online store, today.</h1>' +
-    '<p class="lede">StoreBuilder gives you a theme, products, cart, checkout and orders — everything a small shop needs to start selling online in Pakistan.</p>' +
-    '<div class="hero-actions"><a class="btn btn-primary" href="#/signup">Start free demo</a><a class="btn btn-ghost" href="#/pricing">See pricing</a></div></div>' +
-    '<div class="hero-art">Your store, your brand, live in minutes.</div></div>' +
-    '<div class="section"><h2>What you get</h2><div class="grid cards3">' +
-    card('Storefront', 'A themed shop with products, cart and checkout.') +
-    card('Orders & payments', 'Track orders, COD and demo card payments.') +
-    card('Reports', 'Dashboard totals and a printable activity report.') + '</div></div>' +
-    '<div class="section"><h2>How it works</h2><ol class="steps">' +
-    '<li>Create your tenant and store.</li><li>Add categories and products.</li><li>Share your storefront and take orders.</li></ol></div>'); }
   const card = (t,d) => '<div class="card"><h3>' + t + '</h3><p>' + d + '</p></div>';
 
-  const about = () => wrap('<div class="section"><h1>About StoreBuilder</h1><p>StoreBuilder is a demo project built to teach how a multi-tenant e-commerce platform works. Every screen — from products to subscriptions — is fully functional against browser storage.</p><p>It is a learning project: no real payments are processed and no real personal data should be entered.</p></div>');
-  const features = () => wrap('<div class="section"><h1>Features</h1><div class="grid cards3">' +
-    ['Themes','Products & variants','Inventory','Coupons','Shipping zones','Couriers','Customers','Orders','Returns','Reviews','Analytics','Audit log']
-    .map(f => card(f, 'Full create, read, update and delete support.')).join('') + '</div></div>');
+  function home(){ wrap(
+    '<div class="hero"><div><h1>Handmade crochet toys &amp; cosy things.</h1>' +
+    '<p class="lede">Every Firefly Handicrafts piece is crocheted by hand in our Lahore studio — amigurumi toys, home decor and baby gifts made to be hugged.</p>' +
+    '<div class="hero-actions"><a class="btn btn-primary" href="#/storefront">Shop now</a><a class="btn btn-ghost" href="#/about">Our story</a></div></div>' +
+    '<div class="hero-art">Every stitch tells a story.</div></div>' +
+    '<div class="section"><h2>Shop by category</h2><div class="grid cards3">' +
+    card('Crochet Toys', 'Bunnies, teddies and octopuses — safe, soft and washable.') +
+    card('Home Decor', 'Flower bouquets that never wilt and cosy accents.') +
+    card('Baby &amp; Gifts', 'Comfort blankets and gift-ready sets for little ones.') + '</div></div>' +
+    '<div class="section"><h2>How it works</h2><ol class="steps">' +
+    '<li>Pick your handmade piece from the shop.</li><li>We wrap it with care — gift wrapping on request.</li><li>Delivered to your door, cash on delivery available.</li></ol></div>'); }
+
+  const about = () => wrap('<div class="section" style="max-width:760px"><h1>Our story</h1>' +
+    '<p>Firefly Handicrafts began at a kitchen table in Lahore with one hook, one skein of cotton yarn and a bunny that refused to sit still. Today our small team crochets toys, decor and baby gifts full time — but every piece is still finished by hand, one stitch at a time.</p>' +
+    '<p>Because everything is handmade, no two pieces are exactly alike. Small variations in colour and size are the signature of a real person making something real.</p></div>');
+
+  const features = () => wrap('<div class="section"><h1>What we make</h1><div class="grid cards3">' +
+    card('Amigurumi toys', 'Bunnies, teddies and octopuses in baby-safe yarn.') +
+    card('Home decor', 'Bouquets, wall hangings and cosy accents.') +
+    card('Accessories', 'Tote bags and keychains for everyday carry.') +
+    card('Baby gifts', 'Comfort blankets and gift-ready sets.') +
+    card('Custom orders', 'Your colours, your size — made to order.') +
+    card('Gift wrapping', 'Every order wrapped with care, free of charge.') + '</div></div>');
+
   const services = () => wrap('<div class="section"><h1>Services</h1><div class="grid cards3">' +
-    card('Store setup', 'We help you configure your first store and theme.') +
-    card('Product import', 'Bring your catalogue in as JSON.') +
-    card('Training', 'Simple guides for owners and staff.') + '</div></div>');
+    card('Custom amigurumi', 'We crochet your character, pet or mascot to order.') +
+    card('Baby shower sets', 'Matching blanket, bunny and rattle gift sets.') +
+    card('Crochet workshops', 'Weekend beginner classes at our Lahore studio.') + '</div></div>');
 
   function contact(){
-    wrap('<div class="section"><h1>Contact us</h1><p>Demo form — messages are saved to the Contact Messages module of the demo tenant.</p>' +
+    wrap('<div class="section"><h1>Contact us</h1><p>Questions about an order or a custom piece? Send us a message — we reply within one working day.</p>' +
       '<form id="ct-form" class="card" novalidate>' +
       '<div class="field"><label for="ct-name">Name *</label><input id="ct-name" class="input"/><p class="err">Required.</p></div>' +
       '<div class="field"><label for="ct-email">Email *</label><input id="ct-email" class="input" type="email"/><p class="err">Valid email required.</p></div>' +
@@ -49,13 +57,12 @@ const Pages = (() => {
   }
   const ct = id => document.getElementById(id).value.trim();
 
-  function pricing(){ wrap('<div class="section"><h1>Pricing</h1><p>Simple monthly plans in PKR. Cancel any time from your subscription screen.</p>' +
+  function pricing(){ wrap('<div class="section"><h1>Collections &amp; pricing</h1><p>Every piece is one of a kind, so prices vary slightly by size and yarn. Starting prices below.</p>' +
     '<div class="grid cards3">' +
-    plan('Basic', 6000, '1 store · 100 products · COD · email support') +
-    plan('Pro', 12000, '3 stores · unlimited products · coupons · analytics') +
-    plan('Enterprise', 24000, '10 stores · branches · couriers · priority support') + '</div>' +
-    '<p style="margin-top:24px"><a class="btn btn-primary" href="#/signup">Start now</a></p>'); }
-  const plan = (n,p,f) => '<div class="card"><h3>' + n + '</h3><div class="price">' + UI.money(p) + '<small> / month</small></div><p>' + f + '</p></div>';
+    '<div class="card"><h3>Crochet Toys</h3><div class="price">from ' + UI.money(1900) + '</div><p>Amigurumi bunnies, teddies and octopuses, 20–30 cm.</p></div>' +
+    '<div class="card"><h3>Home Decor</h3><div class="price">from ' + UI.money(1500) + '</div><p>Everlasting flower bouquets and cosy accents.</p></div>' +
+    '<div class="card"><h3>Baby &amp; Gifts</h3><div class="price">from ' + UI.money(800) + '</div><p>Comfort blankets, keychains and gift sets.</p></div>' + '</div>' +
+    '<p style="margin-top:24px"><a class="btn btn-primary" href="#/storefront">Browse the shop</a></p>'); }
 
   function login(){
     wrap('<div class="auth-wrap"><h1>Login</h1>' +
@@ -98,7 +105,7 @@ const Pages = (() => {
       });
       if (!ok) return;
       const tenant = DB.create('tenants', {name:ct('su-store'), ownerName:ct('su-name'), planId:Number(ps.value), city:'', status:'active'}, {tenantId:0, name:ct('su-name')});
-      DB.create('stores', {name:ct('su-store'), tagline:'', category:'Other', phone:'', status:'active', description:''}, {tenantId:tenant.id, name:ct('su-name')});
+      DB.create('stores', {name:ct('su-store'), tagline:'', category:'Handicrafts', phone:'', status:'active', description:''}, {tenantId:tenant.id, name:ct('su-name')});
       Session.login({ role:'owner', tenantId:tenant.id, name:ct('su-name') });
       UI.toast('Your store is ready!', 'ok');
       location.hash = '#/app/dashboard';

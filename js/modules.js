@@ -5,7 +5,7 @@ const MODULES = {
   stores:{title:'Stores',group:'Storefront',columns:['name','category','status','phone'],fields:[
     {name:'name',label:'Store name',type:'text',required:true},
     {name:'tagline',label:'Tagline',type:'text'},
-    {name:'category',label:'Category',type:'select',options:['Fashion','Electronics','Grocery','Books','Other']},
+    {name:'category',label:'Category',type:'select',options:['Handicrafts','Fashion','Electronics','Grocery','Books','Other']},
     {name:'phone',label:'Phone',type:'text'},
     {name:'status',label:'Status',type:'select',options:['active','draft','suspended']},
     {name:'description',label:'Description',type:'textarea'}]},
@@ -34,6 +34,7 @@ const MODULES = {
     {name:'sku',label:'SKU',type:'text',required:true},
     {name:'categoryId',label:'Category',type:'select',ref:'categories'},
     {name:'price',label:'Price (PKR)',type:'money',required:true},
+    {name:'image',label:'Image URL (paste your own photo URL, or leave blank)',type:'text'},
     {name:'status',label:'Status',type:'select',options:['active','draft','archived']},
     {name:'description',label:'Description',type:'textarea'}]},
   variants:{title:'Variants',group:'Catalog',columns:['productId','name','value','priceDelta','stock'],fields:[
