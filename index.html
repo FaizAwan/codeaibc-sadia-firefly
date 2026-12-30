@@ -1,119 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Firefly Handicrafts — Handmade crochet toys &amp; cosy things</title>
-<meta name="description" content="Firefly Handicrafts is a platform that empowers skilled people by promoting their craft — started by Sadia Ghouri from Karachi during COVID. Handmade crochet toys, decor and baby gifts, PKR 500 to 3,000, cash on delivery across Pakistan." />
-<link rel="canonical" href="./" />
-<meta name="theme-color" content="#122a4d" />
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Firefly Handicrafts" />
-<meta property="og:title" content="Firefly Handicrafts — Handmade crochet toys &amp; cosy things" />
-<meta property="og:description" content="A platform that empowers skilled people by promoting their craft. Started by Sadia Ghouri from Karachi during COVID. Handmade crochet toys, PKR 500 to 3,000, COD across Pakistan." />
-<meta property="og:url" content="./" />
-<meta property="og:locale" content="en_PK" />
-<!-- Twitter card -->
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Firefly Handicrafts — Handmade crochet toys &amp; cosy things" />
-<meta name="twitter:description" content="Empowering skilled people at home to run a business online. Handmade crochet toys, PKR 500 to 3,000, COD across Pakistan." />
-<!-- Structured data: Store + products -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Store",
-      "name": "Firefly Handicrafts",
-      "description": "A platform that empowers skilled people by promoting their craft, founded by Sadia Ghouri from Karachi during COVID. Handmade crochet toys, home decor and baby gifts.",
-      "areaServed": "PK",
-      "currenciesAccepted": "PKR",
-      "paymentAccepted": "Cash on delivery, bank transfer"
-    },
-    {
-      "@type": "Product",
-      "name": "Amigurumi Bunny",
-      "description": "Hand-crocheted cotton bunny, 25 cm, machine-washable.",
-      "brand": { "@type": "Brand", "name": "Firefly Handicrafts" },
-      "offers": { "@type": "Offer", "price": "2200", "priceCurrency": "PKR", "availability": "https://schema.org/InStock" }
-    },
-    {
-      "@type": "Product",
-      "name": "Ollie the Octopus",
-      "description": "Blue amigurumi octopus with eight curly legs.",
-      "brand": { "@type": "Brand", "name": "Firefly Handicrafts" },
-      "offers": { "@type": "Offer", "price": "1900", "priceCurrency": "PKR", "availability": "https://schema.org/InStock" }
-    },
-    {
-      "@type": "Product",
-      "name": "Baby Comfort Blanket",
-      "description": "Crocheted baby comfort blanket in layered blues with orange accents, 60 x 60 cm.",
-      "brand": { "@type": "Brand", "name": "Firefly Handicrafts" },
-      "offers": { "@type": "Offer", "price": "2400", "priceCurrency": "PKR", "availability": "https://schema.org/InStock" }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Are the products really handmade?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every piece is crocheted by hand by artisans working from their own homes, so small variations make each one unique." }
-        },
-        {
-          "@type": "Question",
-          "name": "How much do things cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Every piece falls between PKR 500 and PKR 3,000, depending on size and yarn." }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I pay?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Cash on delivery anywhere in Pakistan, or bank transfer. No card details are collected on this demo site." }
-        }
-      ]
-    }
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firefly Handicrafts – Promote Your Skills to Empower You</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script defer src="./js/app.js"></script>
+    <meta name="description" content="Firefly Handicrafts offers handcrafted crochet toys, empowering skilled artisans by providing an online platform for their creations.">
 </head>
 <body>
-<a class="skip-link" href="#view">Skip to main content</a>
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="logo">Firefly</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="custom.html">Custom Order</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
 
-<header class="topbar">
-  <button id="menu-btn" class="icon-btn" aria-label="Open menu" aria-expanded="false">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  </button>
-  <a href="#/home" class="brand">Firefly<span>Handicrafts</span></a>
-  <div class="topbar-right">
-    <span id="tenant-chip" class="chip" hidden></span>
-    <select id="tenant-switch" class="input input-sm" hidden aria-label="Switch tenant (super admin)"></select>
-    <button id="dynamic-btn" class="btn btn-accent btn-sm" hidden>Do you want to make this DYNAMIC?</button>
-    <span id="user-chip" class="chip" hidden></span>
-    <a href="#/login" id="login-link" class="btn btn-ghost btn-sm">Login</a>
-    <button id="logout-btn" class="btn btn-ghost btn-sm" hidden>Log out</button>
-  </div>
-</header>
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Promote Your Skills to Empower You</h1>
+            <p>Handcrafted crochet toys that celebrate craftsmanship and creativity.</p>
+            <a href="shop.html" class="btn-primary">Shop Crochet Toys</a>
+            <a href="custom.html" class="btn-secondary">Order Custom Toy</a>
+        </section>
 
-<div class="shell">
-  <nav id="sidebar" class="sidebar" aria-label="Main navigation"></nav>
-  <main id="view" class="view" tabindex="-1"></main>
-</div>
+        <!-- Our Story Section -->
+        <section id="story" class="story-section">
+            <h2>Our Story</h2>
+            <p>
+                Firefly Handicrafts was founded in Karachi by Ms. Sadia Ghouri during the COVID‑19 pandemic. 
+                Observing the economic challenges faced by skilled artisans who worked from home, she envisioned a digital marketplace that would enable them to showcase and sell their creations without geographic limitations. 
+                The platform was created to empower these craftsmen and craftswomen, providing them with sustainable income opportunities while preserving traditional hand‑made techniques.
+            </p>
+            <p>
+                Our mission is to bridge the gap between talented makers and discerning customers, offering high‑quality, ethically produced crochet toys that are both aesthetically pleasing and safe for children. 
+                By promoting the skills of our artisans, we aim to foster economic independence, encourage creativity, and contribute to the cultural heritage of handcrafted goods in Pakistan.
+            </p>
+            <blockquote class="founder-quote">
+                “Empowering skilled individuals through accessible online commerce not only uplifts families but also preserves the art of handmade craftsmanship.” – Sadia Ghouri, Founder
+            </blockquote>
+        </section>
 
-<div id="toasts" class="toasts" aria-live="polite"></div>
-<div id="modal-root"></div>
-<div id="print-area" class="print-area" aria-hidden="true"></div>
+        <!-- Featured Products (placeholder) -->
+        <section class="featured-products">
+            <h2>Featured Crochet Toys</h2>
+            <div class="product-grid" id="featured-grid">
+                <!-- Product cards will be injected by JS -->
+            </div>
+        </section>
+    </main>
 
-<script src="js/modules.js"></script>
-<script src="js/seed.js"></script>
-<script src="js/data.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/crud.js"></script>
-<script src="js/dashboard.js"></script>
-<script src="js/storefront.js"></script>
-<script src="js/pages.js"></script>
-<script src="js/app.js"></script>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; <span id="year"></span> Firefly Handicrafts. All rights reserved.</p>
+            <nav class="footer-nav">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to update the year automatically
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
