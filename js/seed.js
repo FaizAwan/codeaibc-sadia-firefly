@@ -1,7 +1,8 @@
-/* Demo data for Firefly Handicrafts (crochet studio, Lahore) + a second small tenant
-   to demonstrate tenant isolation. All product prices sit between PKR 500 and PKR 3,000.
-   Product pictures are ORIGINAL built-in SVG illustrations — Pinterest photos are
-   copyrighted, so paste your own image URLs in Products → "Image URL" instead. */
+/* Demo data for Firefly Handicrafts (crochet studio, Karachi — founded by Sadia
+   Ghouri during COVID) + a second small tenant to demonstrate tenant isolation.
+   All product prices sit between PKR 500 and PKR 3,000. Product pictures are
+   ORIGINAL built-in SVG illustrations — Pinterest photos are copyrighted, so
+   paste your own image URLs in Products → "Image URL" instead. */
 const Seed = {
   run(db){
     const now = new Date().toISOString().slice(0,10);
@@ -64,12 +65,12 @@ const Seed = {
     add('plans', 0, {name:'Enterprise', price:24000, storeLimit:10, features:'10 stores, branches, couriers, priority support', active:true});
 
     // Tenants
-    const t1 = add('tenants', 0, {name:'Firefly Handicrafts', ownerName:'Hira Iqbal', planId:planPro, city:'Lahore', status:'active'});
+    const t1 = add('tenants', 0, {name:'Firefly Handicrafts', ownerName:'Sadia Ghouri', planId:planPro, city:'Karachi', status:'active'});
     const t2 = add('tenants', 0, {name:'Indigo Pottery Studio', ownerName:'Bilal Ahmed', planId:planBasic, city:'Karachi', status:'active'});
 
     // Users (demo logins — any password works, none are stored for real)
     R.users.push({id:db.seq++, tenantId:0, createdAt:now, name:'Super Admin', email:'admin@firefly.demo', role:'super_admin', status:'active'});
-    add('users', t1, {name:'Hira Iqbal', email:'hira@fireflyhandicrafts.demo', role:'owner', status:'active'});
+    add('users', t1, {name:'Sadia Ghouri', email:'sadia@fireflyhandicrafts.demo', role:'owner', status:'active'});
     add('users', t1, {name:'Maryam Tariq', email:'maryam@fireflyhandicrafts.demo', role:'staff', status:'active'});
     add('users', t2, {name:'Bilal Ahmed', email:'bilal@indigopottery.demo', role:'owner', status:'active'});
 
@@ -108,17 +109,17 @@ const Seed = {
     add('carts', t1, {customerId:cu1b, items:1, total:3000, status:'converted'});
     add('abandonedcarts', t1, {customerId:cu1b, total:1900, lastActivity:'2026-06-07', reminderSent:true, recovered:false});
     add('coupons', t1, {code:'FIREFLY10', type:'percent', value:10, minTotal:500, active:true});
-    add('shippingzones', t1, {name:'Lahore City', cities:'Lahore', rate:250, freeAbove:5000, active:true});
+    add('shippingzones', t1, {name:'Karachi City', cities:'Karachi', rate:250, freeAbove:5000, active:true});
     add('shippingzones', t1, {name:'Nationwide', cities:'All Pakistan', rate:400, freeAbove:8000, active:true});
     add('couriers', t1, {name:'TCS (demo)', contactPhone:'111-123456', rate:350, coverage:'Nationwide', active:true});
     add('reviews', t1, {productId:pBunny, customerName:'Sana Malik', rating:5, comment:'The stitching is so neat — my daughter takes it everywhere.', approved:true});
     add('reviews', t1, {productId:pFlowers, customerName:'Omar Sheikh', rating:4, comment:'Lovely colours, arrived quickly.', approved:true});
     add('returns', t1, {orderRef:'FF-1001', productId:pBunny, reason:'Received two left ear pieces — replaced free of charge', status:'approved', requestedAt:'2026-06-06'});
-    add('stores', t1, {name:'Firefly Handicrafts', tagline:'Handmade crochet toys & cosy things', category:'Handicrafts', phone:'042-35778800', status:'active', description:'A small Lahore studio crocheting toys, decor and baby gifts by hand since 2021.'});
+    add('stores', t1, {name:'Firefly Handicrafts', tagline:'Handmade crochet toys & cosy things', category:'Handicrafts', phone:'021-34560099', status:'active', description:'Founded by Sadia Ghouri in Karachi during COVID, Firefly Handicrafts is a platform that empowers skilled people at home by promoting their craft online.'});
     add('themes', t1, {name:'Blue & Orange Craft', style:'Bold', active:true, notes:'Firefly blue primary with warm orange accents.'});
     add('pages', t1, {title:'Care Guide', slug:'care-guide', content:'Hand wash in cool water, dry flat in shade, and your crochet piece will last for years.', published:true});
     add('domains', t1, {domain:'fireflyhandicrafts.demo', ssl:'active', status:'connected'});
-    add('branches', t1, {name:'Lahore Studio', city:'Lahore', address:'Gulberg III', phone:'042-35778800', active:true});
+    add('branches', t1, {name:'Karachi Studio', city:'Karachi', address:'Clifton Block 5', phone:'021-34560099', active:true});
     add('analytics', t1, {date:'2026-06-07', visitors:340, orders:6, revenue:15400});
     add('analytics', t1, {date:'2026-06-08', visitors:410, orders:9, revenue:21300});
     add('notifications', t1, {title:'New order FF-1003', channel:'in-app', message:'Order FF-1003 placed by Sana Malik.', read:false, sentAt:'2026-06-08'});

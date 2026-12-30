@@ -5,19 +5,24 @@ const Pages = (() => {
 
   function home(){ wrap(
     '<div class="hero"><div><h1>Handmade crochet toys &amp; cosy things.</h1>' +
-    '<p class="lede">Every Firefly Handicrafts piece is crocheted by hand in our Lahore studio — amigurumi toys, home decor and baby gifts made to be hugged. Prices from PKR 500 to PKR 3,000.</p>' +
+    '<p class="lede">Firefly Handicrafts is a platform that empowers people by promoting their skills — started by <strong>Sadia Ghouri</strong> from Karachi during COVID, so every skilled person at home can run a business online. Prices from PKR 500 to PKR 3,000.</p>' +
     '<div class="hero-actions"><a class="btn btn-primary" href="#/storefront">Shop now</a><a class="btn btn-accent" href="#/pricing">See prices</a><a class="btn btn-ghost" href="#/about">Our story</a></div></div>' +
     '<div class="hero-art">Every stitch tells a story.</div></div>' +
     '<div class="section"><h2>Shop by category</h2><div class="grid cards3">' +
     card('Crochet Toys', 'Bunnies, teddies and octopuses — safe, soft and washable.') +
     card('Home Decor', 'Flower bouquets that never wilt and cosy accents.') +
     card('Baby &amp; Gifts', 'Comfort blankets and gift-ready sets for little ones.') + '</div></div>' +
+    '<div class="section"><div class="card"><h3>\u201CWe don\u2019t just sell handmade things — we help skill become income.\u201D</h3>' +
+    '<p>Sadia Ghouri, founder — read how one idea from Karachi during COVID grew into a platform for skilled people everywhere.</p>' +
+    '<a class="btn btn-accent" href="#/about">Read our story</a></div></div>' +
     '<div class="section"><h2>How it works</h2><ol class="steps">' +
     '<li>Pick your handmade piece from the shop — everything is PKR 500 to 3,000.</li><li>We wrap it with care — gift wrapping on request.</li><li>Delivered to your door, cash on delivery available.</li></ol></div>'); }
 
   const about = () => wrap('<div class="section" style="max-width:760px"><h1>Our story</h1>' +
-    '<p>Firefly Handicrafts began at a kitchen table in Lahore with one hook, one skein of cotton yarn and a bunny that refused to sit still. Today our small team crochets toys, decor and baby gifts full time — but every piece is still finished by hand, one stitch at a time.</p>' +
-    '<p>Because everything is handmade, no two pieces are exactly alike. Small variations in colour and size are the signature of a real person making something real.</p></div>');
+    '<p><strong>Firefly Handicrafts began in 2020, in the middle of the COVID-19 lockdowns.</strong> Sadia Ghouri, a crafter from Karachi, saw talented people all around her — women who crocheted, stitched, painted and baked beautifully — sitting at home with skills but no income, and no way to reach customers.</p>' +
+    '<p>So she started Firefly Handicrafts with one mission: <strong>a platform to empower people by promoting their skills.</strong> The idea was simple — every skilled person, even working from home, should be able to run a real business online and earn from their own hands.</p>' +
+    '<p>Today that idea lives in every stitch. Each toy, bouquet and blanket on this site is handmade by artisans working from their own homes — and every order you place goes straight to the hands that made it. Because everything is handmade, no two pieces are exactly alike: small variations in colour and size are the signature of a real person making something real.</p>' +
+    '<div class="card"><h3>\u201CWe don\u2019t just sell handmade things. We help skill become income.\u201D</h3><p>— Sadia Ghouri, founder, Karachi</p></div></div>');
 
   const features = () => wrap('<div class="section"><h1>What we make</h1><div class="grid cards3">' +
     card('Amigurumi toys', 'Bunnies, teddies and octopuses in baby-safe yarn.') +
@@ -30,7 +35,7 @@ const Pages = (() => {
   const services = () => wrap('<div class="section"><h1>Services</h1><div class="grid cards3">' +
     card('Custom amigurumi', 'We crochet your character, pet or mascot to order.') +
     card('Baby shower sets', 'Matching blanket, bunny and rattle gift sets.') +
-    card('Crochet workshops', 'Weekend beginner classes at our Lahore studio.') + '</div></div>');
+    card('Crochet workshops', 'Weekend beginner classes at our Karachi studio.') + '</div></div>');
 
   function contact(){
     wrap('<div class="section"><h1>Contact us</h1><p>Questions about an order or a custom piece? Send us a message — we reply within one working day.</p>' +
