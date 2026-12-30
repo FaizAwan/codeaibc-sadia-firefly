@@ -5,15 +5,15 @@ const Pages = (() => {
 
   function home(){ wrap(
     '<div class="hero"><div><h1>Handmade crochet toys &amp; cosy things.</h1>' +
-    '<p class="lede">Every Firefly Handicrafts piece is crocheted by hand in our Lahore studio — amigurumi toys, home decor and baby gifts made to be hugged.</p>' +
-    '<div class="hero-actions"><a class="btn btn-primary" href="#/storefront">Shop now</a><a class="btn btn-ghost" href="#/about">Our story</a></div></div>' +
+    '<p class="lede">Every Firefly Handicrafts piece is crocheted by hand in our Lahore studio — amigurumi toys, home decor and baby gifts made to be hugged. Prices from PKR 500 to PKR 3,000.</p>' +
+    '<div class="hero-actions"><a class="btn btn-primary" href="#/storefront">Shop now</a><a class="btn btn-accent" href="#/pricing">See prices</a><a class="btn btn-ghost" href="#/about">Our story</a></div></div>' +
     '<div class="hero-art">Every stitch tells a story.</div></div>' +
     '<div class="section"><h2>Shop by category</h2><div class="grid cards3">' +
     card('Crochet Toys', 'Bunnies, teddies and octopuses — safe, soft and washable.') +
     card('Home Decor', 'Flower bouquets that never wilt and cosy accents.') +
     card('Baby &amp; Gifts', 'Comfort blankets and gift-ready sets for little ones.') + '</div></div>' +
     '<div class="section"><h2>How it works</h2><ol class="steps">' +
-    '<li>Pick your handmade piece from the shop.</li><li>We wrap it with care — gift wrapping on request.</li><li>Delivered to your door, cash on delivery available.</li></ol></div>'); }
+    '<li>Pick your handmade piece from the shop — everything is PKR 500 to 3,000.</li><li>We wrap it with care — gift wrapping on request.</li><li>Delivered to your door, cash on delivery available.</li></ol></div>'); }
 
   const about = () => wrap('<div class="section" style="max-width:760px"><h1>Our story</h1>' +
     '<p>Firefly Handicrafts began at a kitchen table in Lahore with one hook, one skein of cotton yarn and a bunny that refused to sit still. Today our small team crochets toys, decor and baby gifts full time — but every piece is still finished by hand, one stitch at a time.</p>' +
@@ -57,11 +57,11 @@ const Pages = (() => {
   }
   const ct = id => document.getElementById(id).value.trim();
 
-  function pricing(){ wrap('<div class="section"><h1>Collections &amp; pricing</h1><p>Every piece is one of a kind, so prices vary slightly by size and yarn. Starting prices below.</p>' +
+  function pricing(){ wrap('<div class="section"><h1>Collections &amp; pricing</h1><p>Every piece is one of a kind, so prices vary slightly by size and yarn. Everything falls between <strong>PKR 500 and PKR 3,000</strong> — starting prices below.</p>' +
     '<div class="grid cards3">' +
     '<div class="card"><h3>Crochet Toys</h3><div class="price">from ' + UI.money(1900) + '</div><p>Amigurumi bunnies, teddies and octopuses, 20–30 cm.</p></div>' +
     '<div class="card"><h3>Home Decor</h3><div class="price">from ' + UI.money(1500) + '</div><p>Everlasting flower bouquets and cosy accents.</p></div>' +
-    '<div class="card"><h3>Baby &amp; Gifts</h3><div class="price">from ' + UI.money(800) + '</div><p>Comfort blankets, keychains and gift sets.</p></div>' + '</div>' +
+    '<div class="card"><h3>Gifts &amp; Accessories</h3><div class="price">from ' + UI.money(500) + '</div><p>Heart keychains, tote bags and small gift-ready pieces.</p></div>' + '</div>' +
     '<p style="margin-top:24px"><a class="btn btn-primary" href="#/storefront">Browse the shop</a></p>'); }
 
   function login(){

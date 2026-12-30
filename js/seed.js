@@ -1,7 +1,7 @@
 /* Demo data for Firefly Handicrafts (crochet studio, Lahore) + a second small tenant
-   to demonstrate tenant isolation. Product pictures are ORIGINAL built-in SVG
-   illustrations — Pinterest photos are copyrighted, so paste your own image URLs
-   in Products → "Image URL" and the storefront will show them instead. */
+   to demonstrate tenant isolation. All product prices sit between PKR 500 and PKR 3,000.
+   Product pictures are ORIGINAL built-in SVG illustrations — Pinterest photos are
+   copyrighted, so paste your own image URLs in Products → "Image URL" instead. */
 const Seed = {
   run(db){
     const now = new Date().toISOString().slice(0,10);
@@ -13,49 +13,49 @@ const Seed = {
     const svg = inner => "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'>" + inner + "</svg>";
     const bg = c => "<rect width='200' height='150' fill='%23" + c + "'/>";
     const IMG = {
-      bunny: svg(bg('fdeedd')
+      bunny: svg(bg('dbeafe')
         + "<ellipse cx='100' cy='102' rx='34' ry='28' fill='%23c98d5e'/>"
         + "<circle cx='100' cy='62' r='24' fill='%23d9a678'/>"
         + "<ellipse cx='86' cy='34' rx='7' ry='18' fill='%23d9a678'/><ellipse cx='114' cy='34' rx='7' ry='18' fill='%23d9a678'/>"
         + "<ellipse cx='86' cy='36' rx='3' ry='11' fill='%23f3c0b3'/><ellipse cx='114' cy='36' rx='3' ry='11' fill='%23f3c0b3'/>"
         + "<circle cx='92' cy='60' r='3' fill='%23302418'/><circle cx='108' cy='60' r='3' fill='%23302418'/>"
         + "<path d='M95 70 Q100 75 105 70' stroke='%23302418' stroke-width='2' fill='none' stroke-linecap='round'/>"),
-      teddy: svg(bg('eaf3ef')
+      teddy: svg(bg('ffedd5')
         + "<circle cx='78' cy='44' r='12' fill='%23a9744f'/><circle cx='122' cy='44' r='12' fill='%23a9744f'/>"
         + "<circle cx='78' cy='44' r='6' fill='%23d8b48c'/><circle cx='122' cy='44' r='6' fill='%23d8b48c'/>"
         + "<circle cx='100' cy='60' r='25' fill='%23a9744f'/>"
         + "<ellipse cx='100' cy='106' rx='30' ry='26' fill='%23a9744f'/>"
         + "<ellipse cx='100' cy='68' rx='10' ry='7' fill='%23d8b48c'/>"
         + "<circle cx='91' cy='56' r='3' fill='%23302418'/><circle cx='109' cy='56' r='3' fill='%23302418'/>"),
-      octo: svg(bg('f3e8f7')
-        + "<path d='M62 100 Q62 46 100 46 Q138 46 138 100 L138 112 Q128 102 121 113 Q112 102 106 113 Q96 102 90 113 Q81 102 74 113 L62 112 Z' fill='%23815ac1'/>"
+      octo: svg(bg('dbeafe')
+        + "<path d='M62 100 Q62 46 100 46 Q138 46 138 100 L138 112 Q128 102 121 113 Q112 102 106 113 Q96 102 90 113 Q81 102 74 113 L62 112 Z' fill='%231d4ed8'/>"
         + "<circle cx='88' cy='76' r='5' fill='%23ffffff'/><circle cx='112' cy='76' r='5' fill='%23ffffff'/>"
         + "<circle cx='88' cy='76' r='2.4' fill='%23302418'/><circle cx='112' cy='76' r='2.4' fill='%23302418'/>"
-        + "<circle cx='100' cy='90' r='4' fill='%23e58bb0'/>"),
-      flowers: svg(bg('fdf0f3')
+        + "<circle cx='100' cy='90' r='4' fill='%23ea580c'/>"),
+      flowers: svg(bg('ffedd5')
         + "<path d='M100 132 L100 78 M100 102 Q84 94 80 72 M100 102 Q116 94 120 72' stroke='%234e7d4e' stroke-width='4' fill='none' stroke-linecap='round'/>"
-        + "<circle cx='100' cy='64' r='14' fill='%23e2618b'/><circle cx='78' cy='60' r='11' fill='%23f0a04b'/><circle cx='122' cy='60' r='11' fill='%23e2618b'/>"
+        + "<circle cx='100' cy='64' r='14' fill='%23ea580c'/><circle cx='78' cy='60' r='11' fill='%23f59e0b'/><circle cx='122' cy='60' r='11' fill='%23ea580c'/>"
         + "<circle cx='100' cy='64' r='5' fill='%23ffd66b'/><circle cx='78' cy='60' r='4' fill='%23ffd66b'/><circle cx='122' cy='60' r='4' fill='%23ffd66b'/>"),
-      tote: svg(bg('eef2f7')
-        + "<path d='M84 60 Q84 34 100 34 Q116 34 116 60' stroke='%23a87f3c' stroke-width='6' fill='none'/>"
-        + "<path d='M62 60 L138 60 L130 126 L70 126 Z' fill='%23d9b26a'/>"
-        + "<rect x='62' y='60' width='76' height='12' fill='%23c69a4e'/>"
-        + "<circle cx='100' cy='96' r='14' fill='%23f6ead2'/><circle cx='100' cy='96' r='6' fill='%23e8b84b'/>"),
-      blanket: svg(bg('f7f9ff')
-        + "<rect x='50' y='56' width='100' height='26' rx='12' fill='%23a8c4e8'/>"
-        + "<rect x='54' y='80' width='92' height='24' rx='11' fill='%23c4d8f0'/>"
-        + "<rect x='58' y='102' width='84' height='22' rx='10' fill='%23e2ecf8'/>"
-        + "<circle cx='72' cy='69' r='4' fill='%23ffffff'/><circle cx='100' cy='69' r='4' fill='%23ffffff'/><circle cx='128' cy='69' r='4' fill='%23ffffff'/>"),
-      heart: svg(bg('fdeaea')
-        + "<path d='M100 122 C68 100 56 80 56 63 C56 49 66 41 78 41 C89 41 96 48 100 56 C104 48 111 41 122 41 C134 41 144 49 144 63 C144 80 132 100 100 122 Z' fill='%23d9536c'/>"
-        + "<circle cx='84' cy='62' r='6' fill='%23f4b8c4'/>"),
-      vase: svg(bg('eef7f5')
-        + "<path d='M85 42 L115 42 L112 58 Q128 78 118 104 Q112 122 100 122 Q88 122 82 104 Q72 78 88 58 Z' fill='%234f7f8b'/>"
-        + "<rect x='81' y='34' width='38' height='10' rx='4' fill='%233d666f'/>"),
-      mug: svg(bg('f4f1ea')
-        + "<rect x='68' y='56' width='56' height='60' rx='8' fill='%23c96f4a'/>"
-        + "<path d='M124 66 Q146 66 146 84 Q146 102 124 102' stroke='%23c96f4a' stroke-width='8' fill='none'/>"
-        + "<ellipse cx='96' cy='56' rx='28' ry='7' fill='%23a35536'/>")
+      tote: svg(bg('dbeafe')
+        + "<path d='M84 60 Q84 34 100 34 Q116 34 116 60' stroke='%231e40af' stroke-width='6' fill='none'/>"
+        + "<path d='M62 60 L138 60 L130 126 L70 126 Z' fill='%231d4ed8'/>"
+        + "<rect x='62' y='60' width='76' height='12' fill='%231e40af'/>"
+        + "<circle cx='100' cy='96' r='14' fill='%23ffffff'/><circle cx='100' cy='96' r='6' fill='%23ea580c'/>"),
+      blanket: svg(bg('e9eef8')
+        + "<rect x='50' y='56' width='100' height='26' rx='12' fill='%231d4ed8'/>"
+        + "<rect x='54' y='80' width='92' height='24' rx='11' fill='%23699bf5'/>"
+        + "<rect x='58' y='102' width='84' height='22' rx='10' fill='%23dbeafe'/>"
+        + "<circle cx='72' cy='69' r='4' fill='%23ea580c'/><circle cx='100' cy='69' r='4' fill='%23ea580c'/><circle cx='128' cy='69' r='4' fill='%23ea580c'/>"),
+      heart: svg(bg('ffedd5')
+        + "<path d='M100 122 C68 100 56 80 56 63 C56 49 66 41 78 41 C89 41 96 48 100 56 C104 48 111 41 122 41 C134 41 144 49 144 63 C144 80 132 100 100 122 Z' fill='%23ea580c'/>"
+        + "<circle cx='84' cy='62' r='6' fill='%23ffb27a'/>"),
+      vase: svg(bg('dbeafe')
+        + "<path d='M85 42 L115 42 L112 58 Q128 78 118 104 Q112 122 100 122 Q88 122 82 104 Q72 78 88 58 Z' fill='%231e40af'/>"
+        + "<rect x='81' y='34' width='38' height='10' rx='4' fill='%23122a4d'/>"),
+      mug: svg(bg('ffedd5')
+        + "<rect x='68' y='56' width='56' height='60' rx='8' fill='%23ea580c'/>"
+        + "<path d='M124 66 Q146 66 146 84 Q146 102 124 102' stroke='%23ea580c' stroke-width='8' fill='none'/>"
+        + "<ellipse cx='96' cy='56' rx='28' ry='7' fill='%23c2410c'/>")
     };
 
     // Plans (shared platform catalogue, tenantId 0)
@@ -80,17 +80,17 @@ const Seed = {
     const catBaby = add('categories', t1, {name:'Baby & Gifts', slug:'baby-gifts', description:'Soft, safe and gift-ready'});
 
     const pBunny = add('products', t1, {name:'Amigurumi Bunny', sku:'FF-TOY-101', categoryId:catToys, price:2200, image:IMG.bunny, status:'active', description:'Hand-crocheted cotton bunny, 25 cm tall, machine-washable. Safety-eye finish.'});
-    const pTeddy = add('products', t1, {name:'Crochet Teddy Bear', sku:'FF-TOY-102', categoryId:catToys, price:2800, image:IMG.teddy, status:'active', description:'A classic teddy in soft brown acrylic yarn, 30 cm, huggable and durable.'});
-    const pOcto = add('products', t1, {name:'Ollie the Octopus', sku:'FF-TOY-103', categoryId:catToys, price:1900, image:IMG.octo, status:'active', description:'Purple amigurumi octopus with eight curly legs — a nursery favourite.'});
+    const pTeddy = add('products', t1, {name:'Crochet Teddy Bear', sku:'FF-TOY-102', categoryId:catToys, price:3000, image:IMG.teddy, status:'active', description:'A classic teddy in soft brown acrylic yarn, 30 cm, huggable and durable.'});
+    const pOcto = add('products', t1, {name:'Ollie the Octopus', sku:'FF-TOY-103', categoryId:catToys, price:1900, image:IMG.octo, status:'active', description:'Blue amigurumi octopus with eight curly legs — a nursery favourite.'});
     const pFlowers = add('products', t1, {name:'Crochet Flower Bouquet', sku:'FF-DEC-201', categoryId:catDecor, price:1500, image:IMG.flowers, status:'active', description:'A bouquet that never wilts: five crocheted blooms with wrapped stems.'});
-    const pTote = add('products', t1, {name:'Market Tote Bag', sku:'FF-ACC-301', categoryId:catAcc, price:1700, image:IMG.tote, status:'active', description:'Sturdy crocheted tote with sun motif — strong enough for weekly shopping.'});
-    const pBlanket = add('products', t1, {name:'Baby Comfort Blanket', sku:'FF-BAB-401', categoryId:catBaby, price:2400, image:IMG.blanket, status:'active', description:'Layered crochet comfort blanket in soft blues, 60 x 60 cm, baby-safe yarn.'});
-    const pHeart = add('products', t1, {name:'Heart Keychain', sku:'FF-ACC-302', categoryId:catAcc, price:800, image:IMG.heart, status:'active', description:'Little crocheted heart on a metal keyring — the perfect small gift.'});
+    const pTote = add('products', t1, {name:'Market Tote Bag', sku:'FF-ACC-301', categoryId:catAcc, price:1700, image:IMG.tote, status:'active', description:'Sturdy crocheted tote in Firefly blue with an orange sun motif.'});
+    const pBlanket = add('products', t1, {name:'Baby Comfort Blanket', sku:'FF-BAB-401', categoryId:catBaby, price:2400, image:IMG.blanket, status:'active', description:'Layered crochet comfort blanket in blues with orange accents, 60 x 60 cm, baby-safe yarn.'});
+    const pHeart = add('products', t1, {name:'Heart Keychain', sku:'FF-ACC-302', categoryId:catAcc, price:500, image:IMG.heart, status:'active', description:'Little crocheted orange heart on a metal keyring — the perfect small gift.'});
 
     add('variants', t1, {productId:pBunny, name:'Size', value:'Small (20 cm)', priceDelta:0, stock:8});
     add('variants', t1, {productId:pBunny, name:'Size', value:'Large (30 cm)', priceDelta:600, stock:4});
     add('variants', t1, {productId:pTeddy, name:'Yarn colour', value:'Honey brown', priceDelta:0, stock:6});
-    add('variants', t1, {productId:pOcto, name:'Yarn colour', value:'Lavender', priceDelta:0, stock:9});
+    add('variants', t1, {productId:pOcto, name:'Yarn colour', value:'Firefly blue', priceDelta:0, stock:9});
 
     add('inventory', t1, {productId:pBunny, stock:12, reorderLevel:5});
     add('inventory', t1, {productId:pTeddy, stock:6, reorderLevel:4});
@@ -101,13 +101,13 @@ const Seed = {
     const cu1a = add('customers', t1, {name:'Sana Malik', email:'sana@example.com', phone:'0300-1112233', city:'Lahore'});
     const cu1b = add('customers', t1, {name:'Omar Sheikh', email:'omar@example.com', phone:'0321-4455667', city:'Faisalabad'});
     add('orders', t1, {orderNo:'FF-1001', customerId:cu1a, total:4400, status:'delivered', placedAt:'2026-06-02', notes:'Gift wrap requested'});
-    add('orders', t1, {orderNo:'FF-1002', customerId:cu1b, total:2800, status:'shipped', placedAt:'2026-06-05', notes:''});
+    add('orders', t1, {orderNo:'FF-1002', customerId:cu1b, total:3000, status:'shipped', placedAt:'2026-06-05', notes:''});
     add('orders', t1, {orderNo:'FF-1003', customerId:cu1a, total:2300, status:'pending', placedAt:'2026-06-08', notes:'Birthday gift'});
     add('payments', t1, {orderRef:'FF-1001', method:'COD', amount:4400, status:'success', paidAt:'2026-06-04'});
-    add('payments', t1, {orderRef:'FF-1002', method:'bank transfer', amount:2800, status:'success', paidAt:'2026-06-05'});
-    add('carts', t1, {customerId:cu1b, items:1, total:2800, status:'converted'});
+    add('payments', t1, {orderRef:'FF-1002', method:'bank transfer', amount:3000, status:'success', paidAt:'2026-06-05'});
+    add('carts', t1, {customerId:cu1b, items:1, total:3000, status:'converted'});
     add('abandonedcarts', t1, {customerId:cu1b, total:1900, lastActivity:'2026-06-07', reminderSent:true, recovered:false});
-    add('coupons', t1, {code:'FIREFLY10', type:'percent', value:10, minTotal:1500, active:true});
+    add('coupons', t1, {code:'FIREFLY10', type:'percent', value:10, minTotal:500, active:true});
     add('shippingzones', t1, {name:'Lahore City', cities:'Lahore', rate:250, freeAbove:5000, active:true});
     add('shippingzones', t1, {name:'Nationwide', cities:'All Pakistan', rate:400, freeAbove:8000, active:true});
     add('couriers', t1, {name:'TCS (demo)', contactPhone:'111-123456', rate:350, coverage:'Nationwide', active:true});
@@ -115,7 +115,7 @@ const Seed = {
     add('reviews', t1, {productId:pFlowers, customerName:'Omar Sheikh', rating:4, comment:'Lovely colours, arrived quickly.', approved:true});
     add('returns', t1, {orderRef:'FF-1001', productId:pBunny, reason:'Received two left ear pieces — replaced free of charge', status:'approved', requestedAt:'2026-06-06'});
     add('stores', t1, {name:'Firefly Handicrafts', tagline:'Handmade crochet toys & cosy things', category:'Handicrafts', phone:'042-35778800', status:'active', description:'A small Lahore studio crocheting toys, decor and baby gifts by hand since 2021.'});
-    add('themes', t1, {name:'Warm Craft', style:'Classic', active:true, notes:'Cream background, warm yarn tones.'});
+    add('themes', t1, {name:'Blue & Orange Craft', style:'Bold', active:true, notes:'Firefly blue primary with warm orange accents.'});
     add('pages', t1, {title:'Care Guide', slug:'care-guide', content:'Hand wash in cool water, dry flat in shade, and your crochet piece will last for years.', published:true});
     add('domains', t1, {domain:'fireflyhandicrafts.demo', ssl:'active', status:'connected'});
     add('branches', t1, {name:'Lahore Studio', city:'Lahore', address:'Gulberg III', phone:'042-35778800', active:true});
@@ -130,16 +130,16 @@ const Seed = {
 
     /* ============ Tenant 2: Indigo Pottery Studio (isolation demo) ============ */
     const catPot = add('categories', t2, {name:'Pottery', slug:'pottery', description:'Wheel-thrown stoneware'});
-    const pVase = add('products', t2, {name:'Indigo Vase', sku:'IP-VAS-01', categoryId:catPot, price:3500, image:IMG.vase, status:'active', description:'Wheel-thrown stoneware vase in deep indigo glaze.'});
+    const pVase = add('products', t2, {name:'Indigo Vase', sku:'IP-VAS-01', categoryId:catPot, price:3000, image:IMG.vase, status:'active', description:'Wheel-thrown stoneware vase in deep blue glaze.'});
     const pMug = add('products', t2, {name:'Terracotta Mug', sku:'IP-MUG-02', categoryId:catPot, price:1200, image:IMG.mug, status:'active', description:'Hand-glazed terracotta mug, 350 ml.'});
     add('inventory', t2, {productId:pVase, stock:7, reorderLevel:3});
     const cu2a = add('customers', t2, {name:'Zoya Ali', email:'zoya@example.com', phone:'0333-9988776', city:'Karachi'});
-    add('orders', t2, {orderNo:'IP-2001', customerId:cu2a, total:3500, status:'paid', placedAt:'2026-06-06', notes:''});
-    add('payments', t2, {orderRef:'IP-2001', method:'COD', amount:3500, status:'pending', paidAt:''});
+    add('orders', t2, {orderNo:'IP-2001', customerId:cu2a, total:3000, status:'paid', placedAt:'2026-06-06', notes:''});
+    add('payments', t2, {orderRef:'IP-2001', method:'COD', amount:3000, status:'pending', paidAt:''});
     add('stores', t2, {name:'Indigo Pottery Studio', tagline:'Wheel-thrown stoneware', category:'Handicrafts', phone:'021-34560002', status:'active', description:'Pottery studio in Karachi.'});
     add('themes', t2, {name:'Bold Street', style:'Bold', active:true, notes:''});
     add('branches', t2, {name:'Clifton Outlet', city:'Karachi', address:'Clifton Block 4', phone:'021-34560002', active:true});
-    add('analytics', t2, {date:'2026-06-08', visitors:150, orders:2, revenue:3500});
+    add('analytics', t2, {date:'2026-06-08', visitors:150, orders:2, revenue:3000});
     add('subscriptions', t2, {planId:planBasic, starts:'2026-03-01', ends:'2027-02-28', status:'active'});
     const s2 = R.subscriptions[R.subscriptions.length-1].id;
     add('subscriptionpayments', t2, {subscriptionId:s2, amount:6000, method:'card (demo)', status:'success', paidAt:'2026-03-01'});
